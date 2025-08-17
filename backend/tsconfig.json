@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES6",                     // Ensures the output is compatible with ES6
+    "module": "CommonJS",                 // Use CommonJS for modules (standard in Node.js)
+    "strict": true,                       // Enable all strict type-checking options
+    "esModuleInterop": true,              // Allows default imports from CommonJS modules
+    "skipLibCheck": true,                 // Skip type checking of declaration files
+    "forceConsistentCasingInFileNames": true, // Ensures consistent casing in imports
+    "outDir": "./dist",                   // Output directory for compiled JavaScript
+    "baseUrl": "./src",                   // Set the base directory for modules
+    "resolveJsonModule": true,            // Allows importing JSON files as modules
+    "sourceMap": true,                    // Enable source maps for debugging
+    "declaration": true,                  // Generate corresponding .d.ts files
+    "declarationMap": true,               // Generate maps for declaration files
+    "moduleResolution": "node",           // Resolve modules as Node.js does
+    "lib": ["esnext"],                    // Use the latest ECMAScript features
+    "jsx": "react-jsx"                    // (Optional) For React projects, leave if you're using React
+  },
+  "include": [
+    "src/**/*.ts"                         // Include all .ts files in the src folder
+  ],
+  "exclude": [
+    "node_modules"                        // Exclude the node_modules folder
+  ]
+}
