@@ -2,8 +2,8 @@ import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import userRoutes from './routes/userRoutes';
-import expenseRoutes from './routes/expenseRoutes';
-import AppDataSource from './config/typeorm.config';
+import expenseRoutes from './routes/expenses';
+import AppDataSource from './config/database';
 
 dotenv.config();
 

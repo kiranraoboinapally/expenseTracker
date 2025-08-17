@@ -5,16 +5,18 @@ import dotenv from "dotenv";
 dotenv.config();
 
 const AppDataSource = new DataSource({
-  type: "mysql", // or "postgres"
+  type: "mysql",
   host: process.env.DB_HOST,
   port: parseInt(process.env.DB_PORT || "3306"),
   username: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
-  synchronize: true, // Automatically syncs models with database (for dev)
-  logging: true, // Enable SQL logging in development
+  synchronize: process.env.NODE_ENV === "development", // Only sync in development
+  logging: process.env.NODE_ENV === "development", // Enable logging in development
   entities: [
-    __dirname + "/../models/*.ts", // Path to your models
+    process.env.NODE_ENV === "production"
+      ? __dirname + "/../models/*.js" // In production, use compiled .js files
+      : __dirname + "/../models/*.ts", // In dev, use .ts files
   ],
   migrations: [],
   subscribers: [],

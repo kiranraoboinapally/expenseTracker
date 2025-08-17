@@ -14,7 +14,8 @@
     "declarationMap": true,               // Generate maps for declaration files
     "moduleResolution": "node",           // Resolve modules as Node.js does
     "lib": ["esnext"],                    // Use the latest ECMAScript features
-    "jsx": "react-jsx"                    // (Optional) For React projects, leave if you're using React
+    "experimentalDecorators": true,       // Allow experimental decorators for TypeORM
+    "emitDecoratorMetadata": true         // Emit metadata for TypeORM decorators
   },
   "include": [
     "src/**/*.ts"                         // Include all .ts files in the src folder

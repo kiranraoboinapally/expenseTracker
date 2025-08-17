@@ -1,19 +1,27 @@
-import { Entity, PrimaryGeneratedColumn, Column, BaseEntity } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column } from "typeorm";
 
 @Entity()
-export class User extends BaseEntity {
+export class User {
   @PrimaryGeneratedColumn()
-  id: number;
+  id!: number;  // TypeORM handles this field automatically
 
   @Column()
-  username: string;
+  email!: string;
 
   @Column()
-  email: string;
+  username!: string;
 
   @Column()
-  password: string; // Store hashed password
+  password!: string;
 
   @Column({ default: true })
-  isActive: boolean;
+  isActive!: boolean;
+
+  // Optional: A constructor can be used to initialize default values or required fields
+  constructor(email: string, username: string, password: string) {
+    this.email = email;
+    this.username = username;
+    this.password = password;
+    this.isActive = true;  // Default value
+  }
 }
